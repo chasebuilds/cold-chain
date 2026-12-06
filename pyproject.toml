@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cold-chain"
+version = "0.1.0"
+description = "Cold-chain temperature logger review for pharmacies and small food and pharma distributors, on synthetic logger CSV exports: storage fridge, freezer and walk-in cooler excursions above and below range with start, end, duration, peak and degree-minutes, cumulative excursion time against a product budget, mean kinetic temperature (MKT) modeled on USP <1079>, door-open spikes, slow defrost recovery, logger flatline, calibration due dates, logging gaps, clock drift, and shipment lane excursions and transit times, deduplicated, with a review queue of product to review before use. Synthetic data; product decisions stay with the pharmacist or QA."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "chasebuilds" }]
+keywords = ["cold-chain", "temperature-logger", "excursion", "mean-kinetic-temperature", "mkt", "pharmacy", "vaccine-fridge", "shipping-lane"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Healthcare Industry",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://github.com/chasebuilds/cold-chain"
+
+[project.scripts]
+cold-chain = "cold_chain.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

@@ -1,0 +1,9 @@
+unit,kind,serves,product,low_c,high_c,budget_minutes,logger
+FR-1,fridge,Branch pharmacy 1 dispensary,Vaccines and insulin,2,8,120,TL-2041
+FR-2,fridge,Branch pharmacy 2 dispensary,Vaccines and biologics,2,8,120,TL-2042
+FZ-1,freezer,Central depot freezer room,Frozen vaccines,-25,-15,240,TL-3051
+FZ-2,freezer,Central depot freezer room,Frozen reagents,-25,-15,240,TL-3052
+WC-1,cooler,Central depot cold room,Chilled stock and returns,2,8,180,TL-4061
+LN-1,lane,Central depot to Branch pharmacy 1,Chilled medicines,2,8,60,
+LN-2,lane,Central depot to Branch pharmacy 2,Chilled medicines,2,8,60,
+LN-3,lane,Partner warehouse to Central depot,Chilled stock,2,8,90,

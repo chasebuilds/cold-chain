@@ -1,0 +1,31 @@
+# cold-chain policy. Every value is a local example to tune, not a standard.
+name = "Example policy (local thresholds, not a standard)"
+organisation = "Synthetic Cold Chain Co. (fictional)"
+synthetic = true                   # generated demo data
+as_of = "2026-07-27T09:00-04:00"   # when the export was taken
+
+[thresholds]
+excursion_min_minutes = 30         # CC001/CC002: shortest storage excursion that is reported
+shipment_min_minutes = 20          # CC010: shortest in-transit excursion that is reported
+excursion_rejoin_minutes = 60      # CC001/CC002/CC010: back in range for less is one excursion
+activation_energy_kj_mol = 83.144  # CC004: activation energy for mean kinetic temperature
+mkt_margin_c = 0                   # CC004: report a period whose MKT is above high_c less this
+spike_rise_c = 2                   # CC005: rise from one reading to the next that is a spike
+spike_recover_minutes = 45         # CC005: back near the level before within this
+spikes_per_day = 6                 # CC005: a day with this many spikes is a busy day
+spike_days_per_week = 2            # CC005: busy days in a week before it is reported
+defrost_rise_c = 4                 # CC006: freezer rise above its 2-hour median for a defrost
+defrost_recover_c = 1.5            # CC006: back within this of that median ends the cycle
+defrost_max_minutes = 90           # CC006: a cycle longer than this runs long
+defrost_recovery_minutes = 60      # CC006: peak to recovered longer than this is slow
+defrost_slow_per_week = 3          # CC006: long or slow cycles in a week before it is reported
+flatline_minutes = 240             # CC007: identical readings for this long
+calibration_due_days = 30          # CC008: report loggers due within this many days
+gap_minutes = 60                   # CC009: time between two readings that is a gap
+transit_slack_pct = 50             # CC011: transit longer than the lane median by this share
+clock_tolerance_minutes = 5        # CC012: later than as_of by more than this is in the future
+
+[story]
+quiet_weeks = 4                    # a story must start after this many weeks of data
+min_weeks = 4                      # and show in at least this many weeks
+min_share_pct = 50                 # of the weeks (or shipments) after it starts
